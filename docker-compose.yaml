@@ -1,0 +1,68 @@
+
+version: '3.8'
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.7.3-python3.10
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow/airflow
+    AIRFLOW__CORE__FERNET_KEY: ''
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    # Pass your DB creds to the Airflow container
+    DB_HOST: host.docker.internal  # this lets the container talk to your local Postgres
+    DB_PORT: '5432'
+    DB_NAME: pipeline_dev
+    DB_USER: postgres
+    DB_PASSWORD: postgres
+    GITHUB_TOKEN: ${GITHUB_TOKEN}
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./extraction_and_load.py:/opt/airflow/extraction_and_load.py
+    - ./requirements-airflow.txt:/requirements-airflow.txt
+  depends_on:
+    postgres-airflow:
+      condition: service_healthy
+
+services:
+  postgres-airflow:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 5
+    ports:
+      - "5433:5432"  # different port so it doesn't clash with your data Postgres
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        pip install -r /requirements-airflow.txt &&
+        airflow db init &&
+        airflow users create \
+          --username admin \
+          --password admin \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
+          --email admin@example.com
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: bash -c "pip install -r /requirements-airflow.txt && airflow webserver"
+    ports:
+      - "8080:8080"
+    restart: always
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: bash -c "pip install -r /requirements-airflow.txt && airflow scheduler"
+    restart: always
