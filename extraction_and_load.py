@@ -1,3 +1,6 @@
+from typing import Any
+
+
 import requests
 import psycopg2
 from psycopg2.extras import Json, execute_values
@@ -11,7 +14,7 @@ import os
 
 def run_extraction():
     ### EXTRACT
-    url = 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m'
+    url = 'https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m,wind_speed_10m'
 
     response = requests.get(url)
     if response.status_code == 200:
@@ -27,7 +30,8 @@ def run_extraction():
     # Extract and zip the hourly lists together
     times = weather_data['hourly']['time']
     temps = weather_data['hourly']['temperature_2m']
-    hourly_rows = list(zip(times, temps)) 
+    winds = weather_data['hourly']['wind_speed_10m']
+    hourly_rows = list(zip(times, temps, winds)) 
 
 
 
@@ -39,6 +43,7 @@ def run_extraction():
         longitude NUMERIC,
         forecast_time TIMESTAMP,
         temperature_c NUMERIC,
+        wind_speed NUMERIC,
         CONSTRAINT hourly_weather_unique_point_time
             UNIQUE (latitude, longitude, forecast_time)
     );
@@ -46,7 +51,7 @@ def run_extraction():
 
     # Bulk insert using a drop-and-replace strategy (Upsert)
     insert_sql = """
-        INSERT INTO raw.hourly_weather (latitude, longitude, forecast_time, temperature_c) 
+        INSERT INTO raw.hourly_weather (latitude, longitude, forecast_time, temperature_c, wind_speed) 
         VALUES %s
         ON CONFLICT (latitude, longitude, forecast_time) 
         DO UPDATE SET 
@@ -54,7 +59,7 @@ def run_extraction():
     """
 
     # Formulate rows for the DB by injecting lat/lon into each element
-    db_payload = [(lat, lon, t[0], t[1]) for t in hourly_rows]
+    db_payload = [(lat, lon, t[0], t[1], t[2]) for t in hourly_rows]
 
 
 
