@@ -27,15 +27,8 @@ dag = DAG(
 
 def run_extraction_and_load():
     """Task 1: Extract from GitHub API and load to raw schema."""
-    from extraction_and_load import (
-        extract_pull_requests,
-        transform_prs,
-        load_to_postgres,
-    )
+    from extraction_and_load import run_extraction
 
-    raw_data = extract_pull_requests()
-    cleaned = transform_prs(raw_data)
-    load_to_postgres(cleaned)
 
 
 def run_dbt():
