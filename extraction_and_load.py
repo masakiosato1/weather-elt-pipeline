@@ -1,6 +1,4 @@
 from typing import Any
-
-
 import requests
 import psycopg2
 from psycopg2.extras import Json, execute_values
@@ -36,6 +34,9 @@ def run_extraction():
 
 
     ### LOAD
+
+
+    
     create_table_sql = """
     CREATE TABLE IF NOT EXISTS raw.hourly_weather (
         id SERIAL PRIMARY KEY,
