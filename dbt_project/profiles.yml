@@ -1,0 +1,12 @@
+weather_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: host.docker.internal
+      port: 5432
+      dbname: pipeline_dev
+      user: postgres
+      password: postgres
+      schema: public
+      threads: 1

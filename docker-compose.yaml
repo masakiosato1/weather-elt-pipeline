@@ -20,6 +20,7 @@ x-airflow-common: &airflow-common
     - ./dags:/opt/airflow/dags
     - ./extraction_and_load.py:/opt/airflow/extraction_and_load.py
     - ./requirements-airflow.txt:/requirements-airflow.txt
+    - ./dbt_project:/opt/airflow/dbt_project    
   depends_on:
     postgres-airflow:
       condition: service_healthy

@@ -64,11 +64,14 @@ extract_load = PythonOperator(
     dag=dag,
 )
 
-dbt_run = PythonOperator(
-    task_id="dbt_run",
-    python_callable=run_dbt,
-    dag=dag,
-)
+
+
+
+
+
+
+
+
 
 dbt_test = PythonOperator(
     task_id="dbt_test",
@@ -76,5 +79,30 @@ dbt_test = PythonOperator(
     dag=dag,
 )
 
-# --- Set dependencies (this is what interviewers want to see) ---
-extract_load >> dbt_run >> dbt_test
+
+
+dbt_staging = BashOperator(
+    task_id='dbt_run_staging',
+    bash_command='cd /opt/airflow/dbt_project && dbt run --select stg_hourly_weather --profiles-dir .',
+    dag=dag,
+)
+dbt_fact = BashOperator(
+    task_id='dbt_run_fact',
+    bash_command='cd /opt/airflow/dbt_project && dbt run --select fct_weather_summary --profiles-dir .',
+    dag=dag,
+)
+dbt_test = BashOperator(
+    task_id='dbt_test',
+    bash_command='cd /opt/airflow/dbt_project && dbt test --profiles-dir .',
+    dag=dag,
+)
+
+
+
+
+
+
+
+
+# --- Set dependencies ---
+extract_load >> dbt_staging >> dbt_fact >> dbt_test
