@@ -1236,3 +1236,293 @@ drop table if exists "pipeline_dev"."public_marts"."fct_weather_summary__dbt_bac
 [0m05:09:57.883986 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb812ce20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb5d3f3d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffb5eb50c0>]}
 [0m05:09:57.884265 [debug] [MainThread]: Flushing usage events
 [0m05:09:58.338018 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m21:57:46.576933 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff88d2cdc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff875a4bb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff875a4b50>]}
+
+
+============================== 21:57:46.580585 | 316967d1-361f-45c2-a298-14fa44c5e5b7 ==============================
+[0m21:57:46.580585 [info ] [MainThread]: Running with dbt=1.12.0
+[0m21:57:46.580947 [debug] [MainThread]: running dbt with arguments {'log_format': 'default', 'empty': 'False', 'profiles_dir': '.', 'write_json': 'True', 'static_parser': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'log_path': '/opt/airflow/dbt_project/logs', 'target_path': 'None', 'invocation_command': 'dbt run --full-refresh --profiles-dir .', 'use_experimental_parser': 'False', 'cache_selected_only': 'False', 'quiet': 'False', 'debug': 'False', 'warn_error': 'None', 'version_check': 'True', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'introspect': 'True', 'fail_fast': 'False'}
+[0m21:57:46.726063 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff86a44f70>]}
+[0m21:57:46.759536 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff87877550>]}
+[0m21:57:46.760273 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m21:57:46.799452 [debug] [MainThread]: checksum: bf5dcba87ddb51e887e99175c0e905488ef876721d1f0198e614de8a62160cc1, vars: {}, profile: weather_pipeline, target: dev, version: 1.12.0
+[0m21:57:46.860705 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 2 files changed.
+[0m21:57:46.861107 [debug] [MainThread]: Partial parsing: updated file: weather_pipeline://models/staging/stg_hourly_weather.sql
+[0m21:57:46.861409 [debug] [MainThread]: Partial parsing: updated file: weather_pipeline://models/marts/fct_weather_summary.sql
+[0m21:57:47.008642 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff864f9240>]}
+[0m21:57:47.058608 [debug] [MainThread]: Wrote artifact WritableManifest to /opt/airflow/dbt_project/target/manifest.json
+[0m21:57:47.061460 [debug] [MainThread]: Wrote artifact SemanticManifest to /opt/airflow/dbt_project/target/semantic_manifest.json
+[0m21:57:47.068082 [debug] [MainThread]: Wrote artifact OsiDocument to /opt/airflow/dbt_project/target/osi_document.json
+[0m21:57:47.076904 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff86334490>]}
+[0m21:57:47.077281 [info ] [MainThread]: Found 2 models, 477 macros
+[0m21:57:47.077551 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff86335f90>]}
+[0m21:57:47.078425 [info ] [MainThread]: 
+[0m21:57:47.078731 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m21:57:47.079057 [info ] [MainThread]: 
+[0m21:57:47.079466 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m21:57:47.081992 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pipeline_dev'
+[0m21:57:47.107345 [debug] [ThreadPool]: Using postgres connection "list_pipeline_dev"
+[0m21:57:47.107666 [debug] [ThreadPool]: On list_pipeline_dev: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "connection_name": "list_pipeline_dev"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m21:57:47.107885 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:57:47.122771 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.015 seconds
+[0m21:57:47.123609 [debug] [ThreadPool]: On list_pipeline_dev: Close
+[0m21:57:47.124761 [debug] [ThreadPool]: Using postgres connection "list_pipeline_dev"
+[0m21:57:47.125151 [debug] [ThreadPool]: On list_pipeline_dev: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "connection_name": "list_pipeline_dev"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m21:57:47.125411 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m21:57:47.131766 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.006 seconds
+[0m21:57:47.132443 [debug] [ThreadPool]: On list_pipeline_dev: Close
+[0m21:57:47.133278 [debug] [ThreadPool]: Acquiring new postgres connection 'list_pipeline_dev_public_staging'
+[0m21:57:47.136446 [debug] [ThreadPool]: Using postgres connection "list_pipeline_dev_public_staging"
+[0m21:57:47.136713 [debug] [ThreadPool]: On list_pipeline_dev_public_staging: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "connection_name": "list_pipeline_dev_public_staging"} */
+select
+      'pipeline_dev' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public_staging'
+    union all
+    select
+      'pipeline_dev' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public_staging'
+    union all
+    select
+      'pipeline_dev' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public_staging'
+    union all
+    select distinct
+     'pipeline_dev' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public_staging'
+  
+[0m21:57:47.137004 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:57:47.149090 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.012 seconds
+[0m21:57:47.149828 [debug] [ThreadPool]: On list_pipeline_dev_public_staging: ROLLBACK
+[0m21:57:47.150432 [debug] [ThreadPool]: On list_pipeline_dev_public_staging: Close
+[0m21:57:47.150910 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_pipeline_dev_public_staging, now list_pipeline_dev_public_marts)
+[0m21:57:47.151748 [debug] [ThreadPool]: Using postgres connection "list_pipeline_dev_public_marts"
+[0m21:57:47.152000 [debug] [ThreadPool]: On list_pipeline_dev_public_marts: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "connection_name": "list_pipeline_dev_public_marts"} */
+select
+      'pipeline_dev' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'public_marts'
+    union all
+    select
+      'pipeline_dev' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'public_marts'
+    union all
+    select
+      'pipeline_dev' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'public_marts'
+    union all
+    select distinct
+     'pipeline_dev' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'public_marts'
+  
+[0m21:57:47.152288 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m21:57:47.160498 [debug] [ThreadPool]: SQL status: SELECT 1 in 0.008 seconds
+[0m21:57:47.161349 [debug] [ThreadPool]: On list_pipeline_dev_public_marts: ROLLBACK
+[0m21:57:47.162067 [debug] [ThreadPool]: On list_pipeline_dev_public_marts: Close
+[0m21:57:47.164271 [debug] [MainThread]: Using postgres connection "master"
+[0m21:57:47.164600 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m21:57:47.164886 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m21:57:47.172592 [debug] [MainThread]: SQL status: SELECT 0 in 0.008 seconds
+[0m21:57:47.173268 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff868f5300>]}
+[0m21:57:47.173595 [debug] [MainThread]: On master: ROLLBACK
+[0m21:57:47.174314 [debug] [MainThread]: On master: COMMIT
+[0m21:57:47.174565 [debug] [MainThread]: Using postgres connection "master"
+[0m21:57:47.174766 [debug] [MainThread]: On master: COMMIT
+[0m21:57:47.175718 [debug] [MainThread]: SQL status: COMMIT in 0.001 seconds
+[0m21:57:47.175993 [debug] [MainThread]: On master: Close
+[0m21:57:47.177972 [debug] [Thread-1 (]: Began running node model.weather_pipeline.stg_hourly_weather
+[0m21:57:47.178363 [info ] [Thread-1 (]: 1 of 2 START sql view model public_staging.stg_hourly_weather .................. [RUN]
+[0m21:57:47.178749 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_pipeline_dev_public_marts, now model.weather_pipeline.stg_hourly_weather)
+[0m21:57:47.179164 [debug] [Thread-1 (]: Began compiling node model.weather_pipeline.stg_hourly_weather
+[0m21:57:47.182516 [debug] [Thread-1 (]: Writing injected SQL for node "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.183660 [debug] [Thread-1 (]: Began executing node model.weather_pipeline.stg_hourly_weather
+[0m21:57:47.200511 [debug] [Thread-1 (]: Writing runtime sql for node "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.201888 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.202176 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.stg_hourly_weather"} */
+
+  create view "pipeline_dev"."public_staging"."stg_hourly_weather__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    id,
+    latitude,
+    longitude,
+    forecast_time,
+    temperature_c,
+    wind_speed,
+    CURRENT_TIMESTAMP AS loaded_at
+FROM raw.hourly_weather
+  );
+[0m21:57:47.202408 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m21:57:47.208975 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.007 seconds
+[0m21:57:47.211810 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.212112 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.stg_hourly_weather"} */
+alter table "pipeline_dev"."public_staging"."stg_hourly_weather__dbt_tmp" rename to "stg_hourly_weather"
+[0m21:57:47.212827 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m21:57:47.221456 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: COMMIT
+[0m21:57:47.221763 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.222053 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: COMMIT
+[0m21:57:47.223001 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m21:57:47.225636 [debug] [Thread-1 (]: Applying DROP to: "pipeline_dev"."public_staging"."stg_hourly_weather__dbt_backup"
+[0m21:57:47.227823 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.stg_hourly_weather"
+[0m21:57:47.228080 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.stg_hourly_weather"} */
+drop view if exists "pipeline_dev"."public_staging"."stg_hourly_weather__dbt_backup" cascade
+[0m21:57:47.229121 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m21:57:47.230445 [debug] [Thread-1 (]: On model.weather_pipeline.stg_hourly_weather: Close
+[0m21:57:47.231558 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff8ab82560>]}
+[0m21:57:47.232090 [info ] [Thread-1 (]: 1 of 2 OK created sql view model public_staging.stg_hourly_weather ............. [[32mCREATE VIEW[0m in 0.05s]
+[0m21:57:47.232538 [debug] [Thread-1 (]: Finished running node model.weather_pipeline.stg_hourly_weather
+[0m21:57:47.233006 [debug] [Thread-1 (]: Began running node model.weather_pipeline.fct_weather_summary
+[0m21:57:47.233403 [info ] [Thread-1 (]: 2 of 2 START sql table model public_marts.fct_weather_summary .................. [RUN]
+[0m21:57:47.233841 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.weather_pipeline.stg_hourly_weather, now model.weather_pipeline.fct_weather_summary)
+[0m21:57:47.234087 [debug] [Thread-1 (]: Began compiling node model.weather_pipeline.fct_weather_summary
+[0m21:57:47.235130 [debug] [Thread-1 (]: Writing injected SQL for node "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.236030 [debug] [Thread-1 (]: Began executing node model.weather_pipeline.fct_weather_summary
+[0m21:57:47.247168 [debug] [Thread-1 (]: Writing runtime sql for node "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.248139 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.248410 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.fct_weather_summary"} */
+
+  
+    
+
+  create  table "pipeline_dev"."public_marts"."fct_weather_summary__dbt_tmp"
+  
+  
+    as
+  
+  (
+    SELECT
+    DATE(forecast_time)         AS forecast_date,
+    latitude,
+    longitude,
+    ROUND(AVG(temperature_c)::numeric, 2)  AS avg_temp_c,
+    ROUND(MAX(temperature_c)::numeric, 2)  AS max_temp_c,
+    ROUND(MIN(temperature_c)::numeric, 2)  AS min_temp_c,
+    ROUND(AVG(wind_speed)::numeric, 2)  AS avg_wind_speed,
+    ROUND(MAX(wind_speed)::numeric, 2)  AS max_wind_speed,
+    ROUND(MIN(wind_speed)::numeric, 2)  AS min_wind_speed,
+    COUNT(*)                    AS hour_count
+FROM "pipeline_dev"."public_staging"."stg_hourly_weather"
+GROUP BY 1, 2, 3
+  );
+  
+[0m21:57:47.248678 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m21:57:47.257089 [debug] [Thread-1 (]: SQL status: SELECT 7 in 0.008 seconds
+[0m21:57:47.260361 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.260682 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.fct_weather_summary"} */
+alter table "pipeline_dev"."public_marts"."fct_weather_summary" rename to "fct_weather_summary__dbt_backup"
+[0m21:57:47.261371 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m21:57:47.262687 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.262963 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.fct_weather_summary"} */
+alter table "pipeline_dev"."public_marts"."fct_weather_summary__dbt_tmp" rename to "fct_weather_summary"
+[0m21:57:47.263686 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m21:57:47.265658 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: COMMIT
+[0m21:57:47.265920 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.266177 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: COMMIT
+[0m21:57:47.267153 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m21:57:47.268132 [debug] [Thread-1 (]: Applying DROP to: "pipeline_dev"."public_marts"."fct_weather_summary__dbt_backup"
+[0m21:57:47.269459 [debug] [Thread-1 (]: Using postgres connection "model.weather_pipeline.fct_weather_summary"
+[0m21:57:47.269706 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "weather_pipeline", "target_name": "dev", "node_id": "model.weather_pipeline.fct_weather_summary"} */
+drop table if exists "pipeline_dev"."public_marts"."fct_weather_summary__dbt_backup" cascade
+[0m21:57:47.270994 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m21:57:47.271709 [debug] [Thread-1 (]: On model.weather_pipeline.fct_weather_summary: Close
+[0m21:57:47.272271 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '316967d1-361f-45c2-a298-14fa44c5e5b7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff864fa530>]}
+[0m21:57:47.272721 [info ] [Thread-1 (]: 2 of 2 OK created sql table model public_marts.fct_weather_summary ............. [[32mSELECT 7[0m in 0.04s]
+[0m21:57:47.273170 [debug] [Thread-1 (]: Finished running node model.weather_pipeline.fct_weather_summary
+[0m21:57:47.273929 [debug] [MainThread]: On master: COMMIT
+[0m21:57:47.274171 [debug] [MainThread]: Using postgres connection "master"
+[0m21:57:47.274393 [debug] [MainThread]: On master: COMMIT
+[0m21:57:47.274584 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m21:57:47.280139 [debug] [MainThread]: SQL status: COMMIT in 0.006 seconds
+[0m21:57:47.280379 [debug] [MainThread]: On master: Close
+[0m21:57:47.280767 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m21:57:47.280978 [debug] [MainThread]: Connection 'list_pipeline_dev' was properly closed.
+[0m21:57:47.281167 [debug] [MainThread]: Connection 'model.weather_pipeline.fct_weather_summary' was properly closed.
+[0m21:57:47.281431 [info ] [MainThread]: 
+[0m21:57:47.281739 [info ] [MainThread]: Finished running 1 table model, 1 view model in 0 hours 0 minutes and 0.20 seconds (0.20s).
+[0m21:57:47.282274 [debug] [MainThread]: Command end result
+[0m21:57:47.308625 [debug] [MainThread]: Wrote artifact WritableManifest to /opt/airflow/dbt_project/target/manifest.json
+[0m21:57:47.310289 [debug] [MainThread]: Wrote artifact SemanticManifest to /opt/airflow/dbt_project/target/semantic_manifest.json
+[0m21:57:47.311660 [debug] [MainThread]: Wrote artifact OsiDocument to /opt/airflow/dbt_project/target/osi_document.json
+[0m21:57:47.316053 [debug] [MainThread]: Wrote artifact RunExecutionResult to /opt/airflow/dbt_project/target/run_results.json
+[0m21:57:47.316310 [info ] [MainThread]: 
+[0m21:57:47.316689 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m21:57:47.317052 [info ] [MainThread]: 
+[0m21:57:47.317491 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m21:57:47.318169 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 0.7830893, "process_in_blocks": "0", "process_kernel_time": 0.264276, "process_mem_max_rss": "129928", "process_out_blocks": "3156", "process_user_time": 1.540784}
+[0m21:57:47.318487 [debug] [MainThread]: Command `dbt run` succeeded at 21:57:47.318439 after 0.78 seconds
+[0m21:57:47.318765 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff88d2cdc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff86a44f70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff864af130>]}
+[0m21:57:47.319079 [debug] [MainThread]: Flushing usage events
+[0m21:57:47.981783 [debug] [MainThread]: An error was encountered while trying to flush usage events
