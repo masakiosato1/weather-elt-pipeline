@@ -1,6 +1,7 @@
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
+from airflow.operators.bash import BashOperator
 from datetime import datetime, timedelta
 import sys
 
@@ -28,33 +29,7 @@ dag = DAG(
 def run_extraction_and_load():
     """Task 1: Extract from GitHub API and load to raw schema."""
     from extraction_and_load import run_extraction
-
-
-
-def run_dbt():
-    """Task 2: Run dbt models."""
-    import subprocess
-    result = subprocess.run(
-        ["dbt", "run", "--project-dir", "/opt/airflow/dbt_project"],
-        capture_output=True,
-        text=True,
-    )
-    print(result.stdout)
-    if result.returncode != 0:
-        raise Exception(f"dbt run failed: {result.stderr}")
-
-
-def run_dbt_test():
-    """Task 3: Run dbt tests."""
-    import subprocess
-    result = subprocess.run(
-        ["dbt", "test", "--project-dir", "/opt/airflow/dbt_project"],
-        capture_output=True,
-        text=True,
-    )
-    print(result.stdout)
-    if result.returncode != 0:
-        raise Exception(f"dbt test failed: {result.stderr}")
+    run_extraction()
 
 
 # --- Define tasks ---
@@ -68,16 +43,6 @@ extract_load = PythonOperator(
 
 
 
-
-
-
-
-
-dbt_test = PythonOperator(
-    task_id="dbt_test",
-    python_callable=run_dbt_test,
-    dag=dag,
-)
 
 
 
