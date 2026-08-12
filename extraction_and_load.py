@@ -110,11 +110,11 @@ def run_extraction():
     except Exception as e:
         conn.rollback()      # ← only runs if something above failed
         print(f"Error: {e}")
+        raise e
     finally:
         cur.close()
         conn.close()
         print("done")
-        raise e
 
 
 if __name__ == '__main__':
