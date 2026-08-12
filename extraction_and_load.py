@@ -4,6 +4,7 @@ import psycopg2
 from psycopg2.extras import Json, execute_values
 from dotenv import load_dotenv
 import os
+from datetime import datetime
 
 
 
@@ -78,20 +79,42 @@ def run_extraction():
     conn = psycopg2.connect(**DB_CONFIG)
     cur = conn.cursor()
 
+    status = 'success'
+    try:
+        cur.execute(create_table_sql)
+        execute_values(cur, insert_sql, db_payload)
+    except Exception as e:
+        status = e
+        print("Error in extraction and load")
+        print(f"Error: {e}")
+        raise e
 
 
-    cur.execute(create_table_sql)
-    execute_values(cur, insert_sql, db_payload)
-
-    conn.commit()
-    cur.close()
-    conn.close()
+    insert_metadata_sql = f"""
+        INSERT INTO raw.pipeline_runs (timestamp, row_count, status) 
+        VALUES ('{datetime.now()}', {len(db_payload)}, '{status}');
+    """
 
 
-        
-        
+    try:
+        cur.execute(insert_metadata_sql)
+    except Exception as e:
+        print("Error in inserting metadata")
+        print(f"Error: {e}")
+        raise e
 
 
+
+    try:
+        conn.commit()        # ← inside the try, after all your work
+    except Exception as e:
+        conn.rollback()      # ← only runs if something above failed
+        print(f"Error: {e}")
+    finally:
+        cur.close()
+        conn.close()
+        print("done")
+        raise e
 
 
 if __name__ == '__main__':
