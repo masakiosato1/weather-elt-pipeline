@@ -9,6 +9,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__WEBSERVER__SECRET_KEY: 'airflowkey'   # ← add this
     # Pass your DB creds to the Airflow container
     DB_HOST: host.docker.internal  # this lets the container talk to your local Postgres
     DB_PORT: '5432'
@@ -16,6 +17,7 @@ x-airflow-common: &airflow-common
     DB_USER: postgres
     DB_PASSWORD: postgres
     GITHUB_TOKEN: ${GITHUB_TOKEN}
+    
   volumes:
     - ./dags:/opt/airflow/dags
     - ./extraction_and_load.py:/opt/airflow/extraction_and_load.py
