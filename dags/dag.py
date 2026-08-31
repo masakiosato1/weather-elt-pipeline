@@ -27,7 +27,7 @@ dag = DAG(
 
 
 def run_extraction_and_load():
-    """Task 1: Extract from GitHub API and load to raw schema."""
+    """Task 1: Extract from Open-Meteo API and load to raw schema."""
     from extraction_and_load import run_extraction
     run_extraction()
 
