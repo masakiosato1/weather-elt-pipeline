@@ -6,4 +6,4 @@ SELECT
     temperature_c,
     wind_speed,
     CURRENT_TIMESTAMP AS loaded_at
-FROM raw.hourly_weather
+FROM {{source('raw', 'hourly_weather')}}
