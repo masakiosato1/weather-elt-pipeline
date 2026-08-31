@@ -3,10 +3,10 @@ weather_pipeline:
   outputs:
     dev:
       type: postgres
-      host: host.docker.internal
-      port: 5432
-      dbname: pipeline_dev
-      user: postgres
-      password: postgres
+      host: "{{ env_var('DB_HOST', 'host.docker.internal') }}"
+      port: "{{ env_var('DB_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DB_NAME', 'pipeline_dev') }}"
+      user: "{{ env_var('DB_USER', 'postgres') }}"
+      password: "{{ env_var('DB_PASSWORD', 'postgres') }}"
       schema: public
       threads: 1
