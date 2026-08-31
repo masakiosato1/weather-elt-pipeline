@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_hourly_weather
+    description: Staged hourly weather data with audit timestamp
+    columns:
+      - name: id
+        description: Primary key from raw table
+        tests:
+          - unique
+          - not_null
+      - name: forecast_time
+        description: Timestamp of the hourly forecast
+        tests:
+          - not_null
+      - name: temperature_c
+        description: Temperature in degrees Celsius
+        tests:
+          - not_null
+      - name: wind_speed
+        description: Wind speed in km/h
+      - name: loaded_at
+        description: Timestamp when the row was loaded into staging
+
+  - name: fct_weather_summary
+    description: Daily weather aggregates per location
+    columns:
+      - name: forecast_date
+        description: Date of the forecast
+        tests:
+          - not_null
+      - name: avg_temp_c
+        description: Average temperature for the day (°C)
+      - name: max_temp_c
+        description: Maximum temperature for the day (°C)
+      - name: min_temp_c
+        description: Minimum temperature for the day (°C)
+      - name: avg_wind_speed
+        description: Average wind speed for the day (km/h)
+      - name: hour_count
+        description: Number of hourly observations aggregated
+        tests:
+          - not_null
