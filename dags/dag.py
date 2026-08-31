@@ -16,13 +16,13 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id="github_pr_pipeline",
+    dag_id="weather_elt_pipeline",
     default_args=default_args,
-    description="Extract GitHub PRs, load to Postgres, run dbt",
+    description="Extract weather data, load to Postgres, run dbt",
     schedule_interval="@daily",  # runs once a day
     start_date=datetime(2024, 1, 1),
     catchup=False,
-    tags=["github", "pipeline"],
+    tags=["weather", "elt", "dbt","pipeline"],
 )
 
 
