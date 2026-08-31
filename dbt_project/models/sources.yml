@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw weather data ingested from Open-Meteo API
+    tables:
+      - name: hourly_weather
+        description: Hourly weather forecast data (temperature & wind speed)
+        columns:
+          - name: id
+            description: Auto-incrementing primary key
+          - name: latitude
+            description: Latitude of the forecast location
+          - name: longitude
+            description: Longitude of the forecast location
+          - name: forecast_time
+            description: Timestamp of the hourly forecast
+            tests:
+              - not_null
+          - name: temperature_c
+            description: Temperature in degrees Celsius
+            tests:
+              - not_null
+          - name: wind_speed
+            description: Wind speed in km/h

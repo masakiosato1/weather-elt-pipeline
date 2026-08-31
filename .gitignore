@@ -1,8 +1,40 @@
-.env
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+virtual/
+environment/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# dbt
 dbt_project/target/
 dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# Airflow
 airflow/logs/
 airflow/plugins/
 
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Accidental directories (remove from tracking)
+a/
+create/

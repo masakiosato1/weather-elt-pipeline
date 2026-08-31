@@ -90,14 +90,12 @@ def run_extraction():
         raise e
 
 
-    insert_metadata_sql = f"""
-        INSERT INTO raw.pipeline_runs (timestamp, row_count, status) 
-        VALUES ('{datetime.now()}', {len(db_payload)}, '{status}');
-    """
-
 
     try:
-        cur.execute(insert_metadata_sql)
+        cur.execute(
+            "INSERT INTO raw.pipeline_runs (timestamp, row_count, status) VALUES (%s, %s, %s)",
+            (datetime.now(), len(db_payload), status)
+        )
     except Exception as e:
         print("Error in inserting metadata")
         print(f"Error: {e}")
